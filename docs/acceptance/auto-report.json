@@ -1,0 +1,329 @@
+{
+    "generated_at":  "2026-12-21T16:53:04.0233304+08:00",
+    "base_url":  "http://127.0.0.1:8000",
+    "frontend_url":  "http://127.0.0.1:5173",
+    "commit":  "bdc6002",
+    "health":  {
+                   "status":  "ok",
+                   "model_loaded":  true,
+                   "device":  "cpu",
+                   "models":  [
+                                  "joint-07-p2",
+                                  "joint-13-bloom",
+                                  "joint-11-mined"
+                              ]
+               },
+    "samples":  [
+                    {
+                        "id":  "s1-01",
+                        "kind":  "positive",
+                        "source":  "S1 明场·浮游植物涂片",
+                        "file":  "samples/positives/s1-01.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  16,
+                        "non_targets":  0,
+                        "boxes":  16,
+                        "ms":  2243,
+                        "request_id":  "3d44b1d9ba724bb09fbfc3b6f47e34c6",
+                        "truth_targets":  36,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "s1-02",
+                        "kind":  "positive",
+                        "source":  "S1 明场·浮游植物涂片",
+                        "file":  "samples/positives/s1-02.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  17,
+                        "non_targets":  0,
+                        "boxes":  17,
+                        "ms":  2227,
+                        "request_id":  "7641829b61d04eda90b9468afed4e21f",
+                        "truth_targets":  27,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "s2-01",
+                        "kind":  "positive",
+                        "source":  "S2 荧光·核染色",
+                        "file":  "samples/positives/s2-01.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  3,
+                        "non_targets":  0,
+                        "boxes":  3,
+                        "ms":  1809,
+                        "request_id":  "497475e324134f008a27317f0808cedd",
+                        "truth_targets":  24,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "s2-02",
+                        "kind":  "positive",
+                        "source":  "S2 荧光·核染色",
+                        "file":  "samples/positives/s2-02.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  4,
+                        "non_targets":  0,
+                        "boxes":  4,
+                        "ms":  1883,
+                        "request_id":  "2dfc22a658e94106b9a916c116e23804",
+                        "truth_targets":  31,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "s3-01",
+                        "kind":  "positive",
+                        "source":  "S3 手机目镜拍摄",
+                        "file":  "samples/positives/s3-01.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  10,
+                        "non_targets":  0,
+                        "boxes":  10,
+                        "ms":  1953,
+                        "request_id":  "1a2e46628ee8438eade7c3ba1f9cb0b8",
+                        "truth_targets":  21,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "s3-02",
+                        "kind":  "positive",
+                        "source":  "S3 手机目镜拍摄",
+                        "file":  "samples/positives/s3-02.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  8,
+                        "non_targets":  0,
+                        "boxes":  8,
+                        "ms":  1917,
+                        "request_id":  "a532a225ceb24f548973fc63b403b8f8",
+                        "truth_targets":  25,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-01",
+                        "kind":  "negative",
+                        "source":  "负样本变体 1",
+                        "file":  "samples/negatives/n-01.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  0,
+                        "non_targets":  0,
+                        "boxes":  0,
+                        "ms":  1703,
+                        "request_id":  "d39312eb6a734103a8b1be2f9daece63",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-02",
+                        "kind":  "negative",
+                        "source":  "负样本变体 2",
+                        "file":  "samples/negatives/n-02.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  0,
+                        "non_targets":  0,
+                        "boxes":  0,
+                        "ms":  1634,
+                        "request_id":  "7a51d5bfcf1343e38f9622e30fa12aa3",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-03",
+                        "kind":  "negative",
+                        "source":  "负样本变体 3",
+                        "file":  "samples/negatives/n-03.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  0,
+                        "non_targets":  0,
+                        "boxes":  0,
+                        "ms":  1731,
+                        "request_id":  "13f9e63cb6da43619b848ffa09e7e56c",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-04",
+                        "kind":  "negative",
+                        "source":  "负样本变体 4",
+                        "file":  "samples/negatives/n-04.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  1,
+                        "non_targets":  0,
+                        "boxes":  1,
+                        "ms":  1716,
+                        "request_id":  "ab891a831ca14ce9a7135d33a2fe76c0",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-05",
+                        "kind":  "negative",
+                        "source":  "负样本变体 5",
+                        "file":  "samples/negatives/n-05.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  0,
+                        "non_targets":  0,
+                        "boxes":  0,
+                        "ms":  1668,
+                        "request_id":  "e9da85b74be34b62a106ee6a578c83ae",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-06",
+                        "kind":  "negative",
+                        "source":  "负样本变体 6",
+                        "file":  "samples/negatives/n-06.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  0,
+                        "non_targets":  0,
+                        "boxes":  0,
+                        "ms":  1651,
+                        "request_id":  "3402840dce7141958ee486d8ad80d220",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-07",
+                        "kind":  "negative",
+                        "source":  "负样本变体 7",
+                        "file":  "samples/negatives/n-07.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  0,
+                        "non_targets":  0,
+                        "boxes":  0,
+                        "ms":  1756,
+                        "request_id":  "a852153351ee420a84a947d32271ea5c",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    },
+                    {
+                        "id":  "n-08",
+                        "kind":  "negative",
+                        "source":  "负样本变体 8",
+                        "file":  "samples/negatives/n-08.png",
+                        "status":  200,
+                        "width":  640,
+                        "height":  480,
+                        "threshold":  0.75,
+                        "targets":  0,
+                        "non_targets":  0,
+                        "boxes":  0,
+                        "ms":  1715,
+                        "request_id":  "3282b525e53a451693b3f5e5944171c9",
+                        "truth_targets":  0,
+                        "issues":  [
+
+                                   ]
+                    }
+                ],
+    "error_cases":  [
+                        {
+                            "name":  "损坏 PNG",
+                            "expected":  "400",
+                            "actual":  400,
+                            "detail":  "图片为空或已损坏。",
+                            "passed":  true,
+                            "leaked_counts":  false,
+                            "request_id":  "c436bd2d1bee421ea7392e684ce69bd3"
+                        },
+                        {
+                            "name":  "不支持的 GIF",
+                            "expected":  "415",
+                            "actual":  415,
+                            "detail":  "只支持单张静态 PNG、JPEG、WebP 或 BMP 图片。",
+                            "passed":  true,
+                            "leaked_counts":  false,
+                            "request_id":  "ce720a3629834c35b5a28cc89c008419"
+                        },
+                        {
+                            "name":  "空文件",
+                            "expected":  "400/422",
+                            "actual":  400,
+                            "detail":  "图片为空或已损坏。",
+                            "passed":  true,
+                            "leaked_counts":  false,
+                            "request_id":  "6f193198b4174c19adac481468dd9313"
+                        }
+                    ],
+    "browser_check":  {
+                          "requested":  true,
+                          "status":  "passed",
+                          "detail":  "playwright 退出码 0"
+                      },
+    "summary":  {
+                    "positives":  6,
+                    "negatives":  8,
+                    "targets":  58,
+                    "non_targets":  0,
+                    "negative_images_with_boxes":  1,
+                    "false_boxes":  1,
+                    "problems":  [
+
+                                 ]
+                }
+}
