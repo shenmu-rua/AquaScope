@@ -92,7 +92,7 @@ scripts\start.ps1 -Status              # 查看端口与模型状态
 scripts\start.ps1 -Stop                # 停止本脚本启动的进程
 
 scripts\ci.ps1                         # 与 GitHub Actions 对齐的四项检查
-scripts\acceptance.ps1 -WithBrowser    # 六张样图 + 八张负样本 + 页面计数核对
+scripts\acceptance.ps1 -WithBrowser    # 默认使用 14 张合成图检查前后端
 npm.cmd --prefix frontend run e2e       # 浏览器端到端（固定响应，不需要后端）
 ```
 
@@ -106,6 +106,10 @@ npm.cmd --prefix frontend run e2e       # 浏览器端到端（固定响应，�
 | [答辩讲稿](docs/C-答辩讲稿.md) / [答辩页](docs/答辩/C-测试与实验分析.pptx) | 成员 C 的答辩材料 |
 
 前端组件测试 26 项、端到端 14 项，后端接口测试 26 项；CI 中任一失败会标出具体步骤。测试与验收都不需要显卡，真实识别需要权重。
+
+### 真实显微图验收
+
+[CUDA 验收结果及复跑步骤](docs/acceptance/fmpd.md)使用 6 张 FMPD 验证集原图和 8 张合成负样本。内置图库仅用于演示。已安装 Chrome 的机器可在安装和测试前设置 `$env:AQUASCOPE_BROWSER_CHANNEL='chrome'`，省去下载 Chromium。
 
 ## 项目结构
 

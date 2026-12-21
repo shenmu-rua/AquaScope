@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
@@ -15,7 +15,7 @@ interface ManifestItem {
 }
 
 const manifest: ManifestItem[] = JSON.parse(
-  fs.readFileSync(path.join(repoRoot, 'samples/manifest.json'), 'utf-8'),
+  fs.readFileSync(process.env.AQUASCOPE_MANIFEST ?? path.join(repoRoot, 'samples/manifest.json'), 'utf-8'),
 )
 
 /**

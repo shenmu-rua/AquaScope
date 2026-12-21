@@ -8,7 +8,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 1 : 2,
   // 失败时保留截图与追踪；CI 会把 test-results 与 playwright-report 作为 artifact 上传
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   outputDir: 'test-results',
@@ -16,6 +16,7 @@ export default defineConfig({
   expect: { timeout: 7_000 },
   use: {
     ...devices['Desktop Chrome'],
+    channel: process.env.AQUASCOPE_BROWSER_CHANNEL,
     locale: 'zh-CN',
     viewport: { width: 1440, height: 900 },
     trace: 'retain-on-failure',
@@ -26,6 +27,7 @@ export default defineConfig({
     {
       name: 'mock',
       testMatch: '*.spec.ts',
+      testIgnore: '**/acceptance/**',
       use: { baseURL: mockBaseUrl },
     },
     {

@@ -1,4 +1,4 @@
-# AquaScope 脚本公共函数（Windows PowerShell 5.1 与 PowerShell 7 通用）
+﻿# AquaScope 脚本公共函数（Windows PowerShell 5.1 与 PowerShell 7 通用）
 # 只放"环境探测 / HTTP 等待 / JSON 读写 / 进程管理"这类无业务逻辑的工具。
 
 Set-StrictMode -Version Latest

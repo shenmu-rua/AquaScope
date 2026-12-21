@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     停止由 scripts\start.ps1 启动的前后端进程（等价于 start.ps1 -Stop）。

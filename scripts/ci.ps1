@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     一键自动检查：与 .github/workflows/ci.yml 对应，逐项执行并标注失败步骤。
@@ -64,12 +64,14 @@ $steps = @(
         Detail = 'unittest discover -p test_prediction_api.py'
         FilePath = $python
         Arguments = @('-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_prediction_api.py', '-v')
+        Skip = $false
         WorkDir = $repo
     },
     [pscustomobject]@{
         Id = 'frontend-test'; Name = '前端组件测试'
         Detail = 'npm run test'
         FilePath = $npm
+        Skip = $false
         Arguments = @('run', 'test')
         WorkDir = $frontendDir
     },
@@ -77,6 +79,7 @@ $steps = @(
         Id = 'frontend-build'; Name = '前端构建'
         Detail = 'npm run build'
         FilePath = $npm
+        Skip = $false
         Arguments = @('run', 'build')
         WorkDir = $frontendDir
     },

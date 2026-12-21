@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     显卡自检包装脚本：转调 scripts/gpu-check.py。

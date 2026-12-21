@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     AquaScope 环境复现：版本检查、按现有锁文件安装依赖、还原权重、显卡自检。
@@ -264,6 +264,10 @@ if ($npm -and -not $SkipInstall) {
     $frontendLock = Join-Path $repo 'frontend\package-lock.json'
     $npmArguments = if (Test-Path -LiteralPath $frontendLock) { @('ci') } else { @('install') }
     $npmCode = Invoke-Npm -NpmPath $npm -Arguments $npmArguments -WorkingDirectory $frontendDir
+    if ($npmCode -eq 0 -and -not $env:AQUASCOPE_BROWSER_CHANNEL) {
+        $browserCode = Invoke-Npm -NpmPath $npm -Arguments @('exec', '--', 'playwright', 'install', 'chromium') -WorkingDirectory $frontendDir
+        Add-Check 'Chromium' $(if ($browserCode -eq 0) { 'ok' } else { 'error' }) "Playwright install $browserCode"
+    }
     Add-Check '前端依赖' $(if ($npmCode -eq 0) { 'ok' } else { 'error' }) "npm $($npmArguments[0]) 退出码 $npmCode"
 }
 

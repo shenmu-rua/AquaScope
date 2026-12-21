@@ -23,6 +23,7 @@ param(
     [string]$BaseUrl = 'http://127.0.0.1:8000',
     [string]$FrontendUrl = 'http://127.0.0.1:5173',
     [string]$OutDir = '',
+    [string]$ManifestPath = '',
     [switch]$WithBrowser,
     [switch]$AllowUnready,
     [int]$TimeoutSeconds = 300
@@ -33,12 +34,17 @@ param(
 $repo = Get-RepoRoot
 if (-not $OutDir) { $OutDir = Join-Path $repo 'docs\acceptance' }
 New-DirectoryIfMissing -Path $OutDir
-$manifestPath = Join-Path $repo 'samples\manifest.json'
+if (-not $ManifestPath) { $ManifestPath = Join-Path $repo 'samples\manifest.json' }
 if (-not (Test-Path -LiteralPath $manifestPath)) {
     Write-Err "缺少样图清单：$manifestPath（先运行 python tools\make_samples.py）"
     exit 1
 }
 $manifest = @(Read-JsonFile -Path $manifestPath)
+if (@($manifest | Where-Object kind -eq positive).Count -ne 6 -or
+    @($manifest | Where-Object kind -eq negative).Count -ne 8 -or
+    @($manifest.id | Sort-Object -Unique).Count -ne 14 -or $manifest.Count -ne 14) {
+    throw '清单必须包含六张样图与八张负样本，编号不可重复'
+}
 $npm = Resolve-Npm
 
 Add-Type -AssemblyName System.Net.Http
@@ -133,11 +139,11 @@ function Test-PredictionContract {
         if ($box.label -eq 'non-target' -and ($null -ne $box.class_name -or $null -ne $box.class_score)) {
             $problems += "干扰框 $($box.id) 不应带分类字段"
         }
-        if ($null -ne $box.verifier -and $box.label -ne 'target') {
+        if (($box.PSObject.Properties.Name -contains 'verifier') -and $null -ne $box.verifier -and $box.label -ne 'target') {
             $problems += "干扰框 $($box.id) 不应带 verifier"
         }
     }
-    if (($ids | Sort-Object -Unique).Count -ne $ids.Count) { $problems += '框 id 不唯一' }
+    if (@($ids | Sort-Object -Unique).Count -ne $ids.Count) { $problems += '框 id 不唯一' }
     return $problems
 }
 
@@ -155,6 +161,9 @@ if (-not $health) {
     exit 1
 }
 Write-Info "健康检查：status=$($health.status)，model_loaded=$($health.model_loaded)，device=$($health.device)"
+if ($AllowUnready -and ($health.model_loaded -or $WithBrowser)) {
+    throw '503 专项验收需要模型未加载，且不能同时运行正常页面验收'
+}
 if (-not $health.model_loaded) {
     if (-not $AllowUnready) {
         Write-Err 'model_loaded=false：真实权重未加载，无法做真实验收'
@@ -181,23 +190,29 @@ foreach ($item in $manifest) {
     $bytes = [System.IO.File]::ReadAllBytes($full)
     $result = Send-Predict -Bytes $bytes -FileName ([System.IO.Path]::GetFileName($full))
     $issues = @()
-    if ($result.Status -eq 200) {
-        $issues = @(Test-PredictionContract -Payload $result.Json)
+    if ($AllowUnready) {
+        if ($result.Status -ne 503 -or -not $result.Json -or
+            $result.Json.PSObject.Properties.Name -notcontains 'detail' -or
+            -not $result.Json.detail -or
+            $result.Json.PSObject.Properties.Name -contains 'target_count' -or
+            $result.Json.PSObject.Properties.Name -contains 'non_target_count') {
+            $issues = @("期望无计数的 HTTP 503，实际 HTTP $($result.Status)")
+        }
     }
-    elseif ($AllowUnready) {
-        $issues = @()
+    elseif ($result.Status -eq 200) {
+        try { $issues = @(Test-PredictionContract -Payload $result.Json) }
+        catch { $issues = @($_.Exception.Message) }
     }
-    else {
-        $issues = @("HTTP $($result.Status)：$($result.Body)")
-    }
+    else { $issues = @("HTTP $($result.Status)：$($result.Body)") }
     foreach ($issue in $issues) { $problems += "$($item.id)：$issue" }
 
-    $payload = $result.Json
+    $payload = if ($result.Status -eq 200 -and -not $issues) { $result.Json } else { $null }
     $boxCount = if ($payload) { @($payload.boxes).Count } else { $null }
     $row = [ordered]@{
         id = [string]$item.id
         kind = [string]$item.kind
         source = [string]$item.source
+        synthetic = [bool]$item.synthetic
         file = $relative
         status = $result.Status
         width = if ($payload) { $payload.width } else { $null }
@@ -214,7 +229,10 @@ foreach ($item in $manifest) {
     $rows += [pscustomobject]$row
     $byId[[string]$item.id] = $row
 
-    if ($item.kind -eq 'negative') {
+    if ($result.Status -ne 200) {
+        Write-Info "$($item.id)：HTTP $($result.Status)"
+    }
+    elseif ($item.kind -eq 'negative') {
         $mark = if ($result.Status -eq 200 -and $boxCount -gt 0) { '误检' } else { '无框' }
         Write-Info "$($item.id)：HTTP $($result.Status)，框 $boxCount（$mark）"
     }
@@ -262,6 +280,7 @@ if ($WithBrowser) {
     if (-not $npm) {
         $browser.status = 'skipped'
         $browser.detail = '未找到 npm'
+        $problems += $browser.detail
     }
     elseif (-not (Get-HttpStatus -Url "$FrontendUrl/" -TimeoutSec 5)) {
         $browser.status = 'failed'
@@ -270,6 +289,7 @@ if ($WithBrowser) {
     }
     else {
         Write-Step '页面计数核对（Playwright 真实验收用例）'
+        $env:AQUASCOPE_MANIFEST = (Resolve-Path $ManifestPath).Path
         $env:AQUASCOPE_ACCEPTANCE_URL = $FrontendUrl
         $env:AQUASCOPE_REAL_STACK = '1'
         $env:AQUASCOPE_API_BASE = $BaseUrl
@@ -297,6 +317,9 @@ $otherSum = ($positives | Measure-Object -Property non_targets -Sum).Sum
 $negativeWithBoxes = @($negatives | Where-Object { $_.status -eq 200 -and [int]$_.boxes -gt 0 })
 $falseBoxes = ($negatives | Measure-Object -Property boxes -Sum).Sum
 
+if ($AllowUnready) {
+    $targetSum = $otherSum = $falseBoxes = $null
+}
 $report = [ordered]@{
     generated_at = (Get-Date).ToString('o')
     base_url = $BaseUrl
@@ -314,7 +337,7 @@ $report = [ordered]@{
         negatives = $negatives.Count
         targets = $targetSum
         non_targets = $otherSum
-        negative_images_with_boxes = $negativeWithBoxes.Count
+        negative_images_with_boxes = if (-not $AllowUnready) { $negativeWithBoxes.Count } else { $null }
         false_boxes = $falseBoxes
         problems = @($problems)
     }
@@ -323,7 +346,9 @@ $jsonPath = Join-Path $OutDir 'auto-report.json'
 Write-Utf8File -Path $jsonPath -Content ($report | ConvertTo-Json -Depth 8)
 
 $lines = New-Object System.Collections.Generic.List[string]
-$lines.Add('# 真实验收记录（自动生成）')
+$lines.Add('# 系统验收记录（自动生成）')
+$lines.Add("- 合成样本数：$(@($rows | Where-Object synthetic).Count)。仅检查系统链路，不用于评估模型精度。")
+if ($AllowUnready) { $lines.Add('- 503 专项检查，不统计检测结果。') }
 $lines.Add('')
 $lines.Add("- 时间：$((Get-Date).ToString('yyyy-MM-dd HH:mm:ss'))")
 $lines.Add("- 提交：$($report.commit)")
@@ -331,13 +356,16 @@ $lines.Add("- 接口：$BaseUrl")
 $lines.Add("- 前端：$FrontendUrl")
 $lines.Add("- 模型：model_loaded=$($health.model_loaded)，device=$($health.device)")
 $lines.Add('')
+if ($AllowUnready) {
+    foreach ($row in $rows) { $lines.Add("- $($row.id) HTTP $($row.status)") }
+} else {
 $lines.Add('## 六张样图')
 $lines.Add('')
 $lines.Add('| 编号 | 来源 | 尺寸 | 目标数 | 干扰数 | 框数 | 耗时 | 校验 |')
 $lines.Add('|---|---|---|---:|---:|---:|---:|---|')
 foreach ($row in $positives) {
     $verdict = if ($row.issues.Count -eq 0) { '通过' } else { '见问题清单' }
-    $lines.Add("| $($row.id) | $($row.source) | $($row.width)×$($row.height) | $($row.targets) | $($row.non_targets) | $($row.boxes) | $($row.ms) ms | $verdict |")
+    $lines.Add("| $($row.id) | $(if ($row.synthetic) { '合成' })$($row.source) | $($row.width)×$($row.height) | $($row.targets) | $($row.non_targets) | $($row.boxes) | $($row.ms) ms | $verdict |")
 }
 $lines.Add('')
 $lines.Add("合计：目标 $targetSum 个，干扰 $otherSum 个。")
@@ -353,6 +381,7 @@ foreach ($row in $negatives) {
 $lines.Add('')
 $lines.Add("合计：$($negativeWithBoxes.Count)/$($negatives.Count) 张出现误检，共 $falseBoxes 个框。")
 $lines.Add('')
+}
 $lines.Add('## 错误路径')
 $lines.Add('')
 $lines.Add('| 场景 | 期望 | 实际 | 错误体含计数 | 结论 |')
@@ -376,8 +405,10 @@ $mdPath = Join-Path $OutDir 'auto-report.md'
 Write-Utf8File -Path $mdPath -Content (($lines -join [Environment]::NewLine) + [Environment]::NewLine)
 
 Write-Title '验收结论'
+if (-not $AllowUnready) {
 Write-Info "六张样图：目标 $targetSum 个，干扰 $otherSum 个"
 Write-Info "八张负样本：$($negativeWithBoxes.Count)/$($negatives.Count) 张出现误检，共 $falseBoxes 个框"
+}
 Write-Info "页面计数核对：$($browser.status)"
 Write-Info "报告：$mdPath"
 Write-Info "JSON：$jsonPath"

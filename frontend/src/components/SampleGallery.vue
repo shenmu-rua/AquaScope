@@ -25,7 +25,7 @@ const samples: SampleItem[] = [
 <template>
   <section class="sample-gallery" aria-labelledby="sample-gallery-title">
     <div class="gallery-heading">
-      <h3 id="sample-gallery-title" class="gallery-title">样图快速预测</h3>
+      <h3 id="sample-gallery-title" class="gallery-title">合成样图快速预测</h3>
       <p class="gallery-hint">点击样图会读取 <code>/samples/&lt;id&gt;.png</code> 并以同名文件发起预测。</p>
     </div>
     <div class="sample-grid">

@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     AquaScope 一键启动：检查端口 -> 启动 A 的 backend.service -> 构建/启动前端 -> 等待就绪 -> 打印地址。
@@ -136,7 +136,10 @@ function Stop-AquaScope {
                 continue
             }
             $commandLine = Get-ProcessCommandLine -ProcessId $processId
-            if ($commandLine -and ($commandLine -notmatch 'backend\.service|vite')) {
+            $pattern = if ($service.name -eq 'backend') { '\s-m\s+backend\.service(?:\s|$)' } else { 'node_modules[/\\]vite[/\\]bin[/\\]vite\.js(?:\s|$)' }
+            if (-not $commandLine -or $commandLine -notmatch $pattern -or
+                -not ($service.PSObject.Properties.Name -contains 'startTicks') -or
+                [string]$process.StartTime.ToUniversalTime().Ticks -ne $service.startTicks) {
                 Write-Warn "$($service.name)：PID $processId 的命令行与预期不符，已跳过"
                 continue
             }
@@ -204,6 +207,8 @@ function Test-FrontendBuildStale {
     foreach ($item in @(Get-ChildItem -LiteralPath (Join-Path $frontendDir 'src') -Recurse -File -ErrorAction SilentlyContinue)) {
         if ($item) { $sources += $item }
     }
+    $public = Join-Path $frontendDir 'public'
+    if (Test-Path $public) { $sources += @(Get-ChildItem $public -Recurse -File) }
     foreach ($extra in @('index.html', 'vite.config.ts', 'package.json')) {
         $path = Join-Path $frontendDir $extra
         if (Test-Path -LiteralPath $path) { $sources += Get-Item -LiteralPath $path }
@@ -271,6 +276,19 @@ if ($occupied.Count -gt 0) {
         exit 2
     }
     if (-not $Force) {
+        if ($occupied.Count -ne 2) {
+            Write-Err '仅有一个服务运行，请先停止已有服务或更换两个端口'
+            exit 2
+        }
+        $health = Get-HttpJson -Url "$backendUrl/api/health"
+        $proxy = Get-HttpJson -Url "$frontendUrl/api/health"
+        if (-not $health -or -not $proxy -or $proxy.status -ne 'ok' -or
+            $health.model_loaded -ne $proxy.model_loaded -or
+            ($Mode -eq 'demo' -and -not $health.model_loaded) -or
+            ($Mode -eq 'test' -and $health.model_loaded)) {
+            Write-Err '已运行服务的模型或代理状态与请求模式不匹配'
+            exit 2
+        }
         Write-Ok '检测到本项目服务已在运行（非本次脚本启动，脚本不接管这些进程）'
         foreach ($item in $occupied) { Write-Info "$($item.Name)：端口 $($item.Port)" }
         Write-Host ''
@@ -279,13 +297,14 @@ if ($occupied.Count -gt 0) {
     }
     Write-Step '按 -Force 停止上次由脚本启动的进程'
     Stop-AquaScope
+    if ((Test-PortOpen -Port $BackendPort) -or (Test-PortOpen -Port $FrontendPort)) { exit 2 }
 }
 
 # ---------------------------------------------------------------------------
 # 引擎与模式
 # ---------------------------------------------------------------------------
 if ($Mode -eq 'test') {
-    $env:AQUASCOPE_LOADER = ''
+    $env:AQUASCOPE_LOADER = ' '  # 5.1 deletes empty variables. The backend strips whitespace.
     $env:AQUASCOPE_PORT = "$BackendPort"
     $expectedReady = $false
     Write-Info 'test 模式：AQUASCOPE_LOADER 置空，predict 按设计返回 503（用于验证错误路径）'
@@ -328,6 +347,7 @@ $backendProcess = Start-Process -FilePath $python `
     -RedirectStandardError $backendErr `
     -PassThru -WindowStyle Hidden
 $script:services += [ordered]@{
+    startTicks = [string]$backendProcess.StartTime.ToUniversalTime().Ticks
     name = 'backend'; pid = [int]$backendProcess.Id; port = $BackendPort;
     url = $backendUrl; log = $backendErr; out = $backendOut
 }
@@ -371,7 +391,9 @@ if ($expectedReady -eq $true -and -not $health.model_loaded) {
     exit 1
 }
 if ($expectedReady -eq $false -and $health.model_loaded) {
-    Write-Warn 'test 模式期望模型不加载，但健康检查显示已加载（检查 AQUASCOPE_LOADER 是否被 backend/.env 覆盖）'
+    Write-Err 'test 模式不应加载模型'
+    Stop-AquaScope -Quiet
+    exit 1
 }
 
 # ---------------------------------------------------------------------------
@@ -414,6 +436,7 @@ $frontendProcess = Start-Process -FilePath $node `
     -RedirectStandardError $frontendErr `
     -PassThru -WindowStyle Hidden
 $script:services += [ordered]@{
+    startTicks = [string]$frontendProcess.StartTime.ToUniversalTime().Ticks
     name = 'frontend'; pid = [int]$frontendProcess.Id; port = $FrontendPort;
     url = $frontendUrl; log = $frontendErr; out = $frontendOut
 }
@@ -446,8 +469,9 @@ if ($proxyStatus -eq 200) {
     Write-Ok "前端代理可用：$frontendUrl/api/health -> 后端"
 }
 else {
-    Write-Warn "前端代理返回 HTTP $proxyStatus（期望 200）；页面可打开，但识别请求可能失败"
-    Write-Info '检查 frontend/vite.config.ts 的 preview.proxy 与 AQUASCOPE_API_BASE'
+    Write-Err "前端代理返回 HTTP $proxyStatus（期望 200）；页面可打开，但识别请求可能失败"
+    Stop-AquaScope -Quiet
+    exit 1
 }
 
 # ---------------------------------------------------------------------------
