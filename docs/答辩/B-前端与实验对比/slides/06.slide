@@ -1,0 +1,75 @@
+<Slide style={{ width: 1280, height: 720, padding: '28px 40px 20px 40px', background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1F6E4E' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 26 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1F6E4E' }}>AQUASCOPE · 组员 B</Text>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>结论与边界</Text>
+    </Box>
+    <Box style={{ gap: 2, marginTop: 4 }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2420', lineHeight: 1.25 }}>结论、边界与后续</Text>
+        <Text style={{ fontSize: 18, color: '#4A5A54' }}>把分类、检测与页面证据分开陈述：每一项结论都能追溯到测试条件</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6E0DB', marginTop: 12 }} />
+    <Box style={{ flex: 1, paddingTop: 16, gap: 14 }}>
+        <Box style={{ flexDirection: 'row', gap: 20, height: 444 }}>
+            <Box style={{ width: 588, height: 444, background: '#F7FAF8', border: '1px solid #D6E0DB', borderRadius: 10, padding: 20, gap: 12 }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#124B36' }}>检测与计数：同一独立测试的 333 张整图</Text>
+                <Box style={{ flexDirection: 'row', gap: 10 }}>
+                    <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: '10px 8px', alignItems: 'center', gap: 2 }}>
+                        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1F6E4E' }}>0.8095</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5A54' }}>整图 AP50</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: '10px 8px', alignItems: 'center', gap: 2 }}>
+                        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1F6E4E' }}>82.72%</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5A54' }}>精确率</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: '10px 8px', alignItems: 'center', gap: 2 }}>
+                        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1F6E4E' }}>75.11%</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5A54' }}>召回率</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: '10px 8px', alignItems: 'center', gap: 2 }}>
+                        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1F6E4E' }}>0.652</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5A54' }}>计数 MAE/图</Text>
+                    </Box>
+                </Box>
+                <Text style={{ fontSize: 17, color: '#1A2420', lineHeight: 1.6 }}>
+                    检测器 Faster R-CNN MobileNetV3 FPN 按 IoU ≥ 0.5 匹配，置信度阈值 0.5。924 个目标中匹配 694、漏检 230、误检 145（其中 31 个与标注干扰物重合），205 张图计数完全正确。
+                </Text>
+                <Box style={{ background: '#E9F3EE', borderRadius: 8, padding: '10px 14px' }}>
+                    <Text style={{ fontSize: 16, color: '#124B36', fontWeight: 'bold' }}>8 张纯负样本中有 6 张产生共 10 个误检框</Text>
+                    <Text style={{ fontSize: 15, color: '#1A2420', lineHeight: 1.5, marginTop: 2 }}>
+                        负样本单独统计，避免总体 AP 掩盖零目标场景；当前演示样图为占位合成图，正式验收需替换真实图后重跑。
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ flex: 1, height: 444, gap: 12 }}>
+                <Box style={{ flex: 1, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 16, gap: 5 }}>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#124B36' }}>分类：选 EfficientNet-B0，但差距有限</Text>
+                    <Text style={{ fontSize: 16, color: '#1A2420', lineHeight: 1.55 }}>
+                        独立测试 Macro-F1 0.8852、准确率 88.91%，两项均最高；比 MobileNetV3 Large 高 0.0071 / 1.15 个百分点。结论只适用于 1,307 个真值框裁剪。
+                    </Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 16, gap: 5 }}>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#124B36' }}>前端：可复核、可测试、可交接</Text>
+                    <Text style={{ fontSize: 16, color: '#1A2420', lineHeight: 1.55 }}>
+                        组件与坐标测试 33 项、固定响应端到端 14 项通过；构建通过；1440 px 与 390 px 下边缘框偏差 0.00 px；错误计数保持 —，迟到响应不覆盖新图。
+                    </Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 16, gap: 5 }}>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#124B36' }}>边界与后续</Text>
+                    <Text style={{ fontSize: 16, color: '#1A2420', lineHeight: 1.55 }}>
+                        仅处理单张静态显微图；暂不自动区分个体与群体，不推算群体内细胞数；整图端到端分类准确率尚未评估，负样本仅 8 张，需要扩充后再评估误检。
+                    </Text>
+                </Box>
+            </Box>
+        </Box>
+        <Box style={{ background: '#124B36', borderRadius: 8, padding: '12px 20px' }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>
+                我的交付：可复核的工作台、可重复的构建与测试、基于独立测试的分类结论——不把裁剪准确率当作端到端准确率
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>AquaScope · 组员 B · 结论与边界</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F6E4E' }}>06</Text>
+    </Box>
+</Slide>

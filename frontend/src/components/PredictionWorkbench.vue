@@ -310,7 +310,29 @@ async function selectSample(id: string): Promise<void> {
   }
 }
 
+function clearCurrentImage(): void {
+  // 移除当前图片：中止在途请求并推进令牌，旧响应到达后一律忽略。
+  requestToken += 1
+  controller?.abort()
+  controller = null
+  resetManualBoxes()
+  selection.value = null
+  result.value = null
+  error.value = null
+  lastFile.value = null
+  currentFileName.value = null
+  currentSampleId.value = null
+  isDragging.value = false
+  clearPreviewUrl()
+  status.value = 'idle'
+  mode.value = 'browse'
+}
+
 function retryLast(): void {
+  // 重试点击后立即进入 loading；防止同一帧内的重复点击重复提交同一个文件。
+  if (status.value === 'loading') {
+    return
+  }
   const current = error.value
   if (current?.kind === 'sample' && currentSampleId.value) {
     void selectSample(currentSampleId.value)
@@ -401,6 +423,17 @@ onBeforeUnmount(() => {
         <span class="current-file" data-testid="current-file" :title="currentFileLabel">
           {{ currentFileLabel }}
         </span>
+        <button
+          v-if="currentFileName !== null"
+          type="button"
+          class="clear-image"
+          data-testid="clear-image"
+          @click.stop="clearCurrentImage"
+          @keydown.enter.stop
+          @keydown.space.stop
+        >
+          移除图片
+        </button>
       </div>
       <input
         ref="fileInputRef"
@@ -604,6 +637,23 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.clear-image {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.clear-image:hover,
+.clear-image:focus-visible {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .error-banner {

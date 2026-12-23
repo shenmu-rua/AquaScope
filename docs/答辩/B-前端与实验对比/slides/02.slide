@@ -1,0 +1,83 @@
+<Slide style={{ width: 1280, height: 720, padding: '28px 40px 20px 40px', background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1F6E4E' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 26 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1F6E4E' }}>AQUASCOPE · 组员 B</Text>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>职责与交付</Text>
+    </Box>
+    <Box style={{ gap: 2, marginTop: 4 }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2420', lineHeight: 1.25 }}>我在小组中负责什么</Text>
+        <Text style={{ fontSize: 18, color: '#4A5A54' }}>把接口输出变成可操作、可验证、可交接的页面，并用独立测试给出分类网络结论</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6E0DB', marginTop: 12 }} />
+    <Box style={{ flex: 1, gap: 20, paddingTop: 20 }}>
+        <Box style={{ flexDirection: 'row', gap: 20, height: 430 }}>
+            <Box style={{ flex: 1, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 22, justifyContent: 'space-between' }}>
+                <Box style={{ gap: 12 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 40, height: 40, borderRadius: 8, background: '#1F6E4E', justifyContent: 'center', alignItems: 'center' }}>
+                            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>01</Text>
+                        </Box>
+                        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#124B36' }}>识别页面</Text>
+                    </Box>
+                    <Text style={{ fontSize: 18, color: '#1A2420', lineHeight: 1.6 }}>
+                        点击与拖拽选图统一走一个请求模块；区分等待、无框、服务未就绪与网络错误；支持重试与防重复提交。
+                    </Text>
+                    <Text style={{ fontSize: 18, color: '#1A2420', lineHeight: 1.6 }}>
+                        检测框与编号列表联动，目标与干扰分色展示；人工复核逐框标记、取消和统计，不影响自动计数。
+                    </Text>
+                </Box>
+                <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '8px 12px', border: '1px solid #D6E0DB' }}>
+                    <Text style={{ fontSize: 15, color: '#1F6E4E', fontWeight: 'bold' }}>证据：33 项组件/坐标测试 · 14 项端到端</Text>
+                </Box>
+            </Box>
+            <Box style={{ flex: 1, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 22, justifyContent: 'space-between' }}>
+                <Box style={{ gap: 12 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 40, height: 40, borderRadius: 8, background: '#1F6E4E', justifyContent: 'center', alignItems: 'center' }}>
+                            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>02</Text>
+                        </Box>
+                        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#124B36' }}>构建与测试</Text>
+                    </Box>
+                    <Text style={{ fontSize: 18, color: '#1A2420', lineHeight: 1.6 }}>
+                        配置 Vite /api 代理和 AQUASCOPE_API_BASE，保留 package-lock.json；提供可重复执行的安装、类型检查、测试和构建命令。
+                    </Text>
+                    <Text style={{ fontSize: 18, color: '#1A2420', lineHeight: 1.6 }}>
+                        用 A 的固定响应编写组件和坐标转换测试；在 1440 px 与 390 px 两种宽度下核对贴边检测框。
+                    </Text>
+                </Box>
+                <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '8px 12px', border: '1px solid #D6E0DB' }}>
+                    <Text style={{ fontSize: 15, color: '#1F6E4E', fontWeight: 'bold' }}>证据：干净目录构建通过 · 边缘框偏差 0.00 px</Text>
+                </Box>
+            </Box>
+            <Box style={{ flex: 1, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 22, justifyContent: 'space-between' }}>
+                <Box style={{ gap: 12 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 40, height: 40, borderRadius: 8, background: '#1F6E4E', justifyContent: 'center', alignItems: 'center' }}>
+                            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>03</Text>
+                        </Box>
+                        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#124B36' }}>实验与答辩</Text>
+                    </Box>
+                    <Text style={{ fontSize: 18, color: '#1A2420', lineHeight: 1.6 }}>
+                        用 joint-03 独立测试结果对比 ResNet-18、MobileNetV3 Large 与 EfficientNet-B0 的 Macro-F1 与准确率。
+                    </Text>
+                    <Text style={{ fontSize: 18, color: '#1A2420', lineHeight: 1.6 }}>
+                        明确标注 1,307 个真值框裁剪条件，不把裁剪分类准确率说成整图端到端准确率；提交可编辑图表与本人演示页。
+                    </Text>
+                </Box>
+                <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '8px 12px', border: '1px solid #D6E0DB' }}>
+                    <Text style={{ fontSize: 15, color: '#1F6E4E', fontWeight: 'bold' }}>证据：本演示页含原生可编辑图表与讲稿</Text>
+                </Box>
+            </Box>
+        </Box>
+        <Box style={{ background: '#1F6E4E', borderRadius: 8, padding: '14px 20px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>交付清单</Text>
+            <Text style={{ fontSize: 17, color: '#FFFFFF', flex: 1 }}>
+                frontend/ 源码与构建说明 · 26+7 项测试 · 宽窄屏截图 · 与 A 真实接口联调 · 给 C 的稳定 data-testid 与操作步骤 · 分类网络对比图表
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>AquaScope · 组员 B · 前端开发与构建测试</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F6E4E' }}>02</Text>
+    </Box>
+</Slide>

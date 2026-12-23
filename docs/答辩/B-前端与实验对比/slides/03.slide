@@ -1,0 +1,61 @@
+<Slide style={{ width: 1280, height: 720, padding: '28px 40px 20px 40px', background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1F6E4E' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 26 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1F6E4E' }}>AQUASCOPE · 组员 B</Text>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>前端实现要点</Text>
+    </Box>
+    <Box style={{ gap: 2, marginTop: 4 }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2420', lineHeight: 1.25 }}>请求、绘框与复核如何保持正确</Text>
+        <Text style={{ fontSize: 18, color: '#4A5A54' }}>错误不伪装成零目标，迟到响应不覆盖新图，人工复核不改自动计数</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6E0DB', marginTop: 12 }} />
+    <Box style={{ flex: 1, gap: 18, paddingTop: 18 }}>
+        <Box style={{ flexDirection: 'row', gap: 20, height: 408 }}>
+            <Box style={{ width: 560, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 22, gap: 10 }}>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#124B36' }}>请求状态与旧响应防护</Text>
+                <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', background: '#1F6E4E', width: 30, textAlign: 'center', borderRadius: 6 }}>1</Text>
+                    <Text style={{ fontSize: 17, color: '#1A2420', lineHeight: 1.55, flex: 1 }}>点击、拖拽、样图三个入口统一走 <span style={{ fontWeight: 'bold', color: '#124B36' }}>predictImage</span>，以 multipart 字段 file 提交。</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', background: '#1F6E4E', width: 30, textAlign: 'center', borderRadius: 6 }}>2</Text>
+                    <Text style={{ fontSize: 17, color: '#1A2420', lineHeight: 1.55, flex: 1 }}>进入等待即递增 token 并 abort 上一请求；等待期间四个计数保持 <span style={{ fontWeight: 'bold', color: '#124B36' }}>—</span>，不显示 0。</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', background: '#1F6E4E', width: 30, textAlign: 'center', borderRadius: 6 }}>3</Text>
+                    <Text style={{ fontSize: 17, color: '#1A2420', lineHeight: 1.55, flex: 1 }}>200：无框也显示 0 并提示空列表。400/413/415/422/500/503 与断网：展示状态、detail 与排查提示。</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', background: '#1F6E4E', width: 30, textAlign: 'center', borderRadius: 6 }}>4</Text>
+                    <Text style={{ fontSize: 17, color: '#1A2420', lineHeight: 1.55, flex: 1 }}>重试保留上次文件；loading 守卫拦住同一帧内的重复点击，只提交一次。</Text>
+                </Box>
+                <Text style={{ fontSize: 16, color: '#1F6E4E', fontWeight: 'bold', marginTop: 4 }}>关键：requestToken 不一致或 AbortError 直接丢弃迟到响应</Text>
+            </Box>
+            <Box style={{ flex: 1, gap: 18 }}>
+                <Box style={{ height: 195, background: '#F7FAF8', border: '1px solid #D6E0DB', borderRadius: 10, padding: 20, gap: 8 }}>
+                    <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#124B36' }}>坐标映射：扣除留白，框才不偏</Text>
+                    <Text style={{ fontSize: 17, color: '#1A2420', lineHeight: 1.55 }}>
+                        覆盖层与图片实际显示区域 .image-frame 完全重合，容器 padding 与宽/窄屏留白不参与换算式；toImagePoint 把鼠标 client 坐标换算成原图像素并夹紧到图内，手动框同样以原图坐标保存。
+                    </Text>
+                    <Text style={{ fontSize: 15, color: '#1F6E4E', fontWeight: 'bold' }}>1440 px 与 390 px 下边缘框偏差均为 0.00 px</Text>
+                </Box>
+                <Box style={{ height: 195, background: '#F7FAF8', border: '1px solid #D6E0DB', borderRadius: 10, padding: 20, gap: 8 }}>
+                    <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#124B36' }}>复核与换图：手动标记不改自动计数</Text>
+                    <Text style={{ fontSize: 17, color: '#1A2420', lineHeight: 1.55 }}>
+                        手动框编号从 m-1 递增；确认只增加已确认数，删除才减少待复核数。换图或重新识别先 reset，旧结果、旧框与旧标记全部清空，编号回到 m-1。
+                    </Text>
+                    <Text style={{ fontSize: 15, color: '#1F6E4E', fontWeight: 'bold' }}>待复核 = 当前图手动框总数；目标/干扰计数保持不变</Text>
+                </Box>
+            </Box>
+        </Box>
+        <Box style={{ background: '#1F6E4E', borderRadius: 8, padding: '13px 20px' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center' }}>
+                验收：连续换两张图，旧响应不覆盖新图；503 时计数保持 —；缩放后框仍对齐；复核只改变待复核数
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>AquaScope · 组员 B · 前端实现要点</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F6E4E' }}>03</Text>
+    </Box>
+</Slide>
