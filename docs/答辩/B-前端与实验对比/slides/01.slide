@@ -1,0 +1,43 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', flexDirection: 'row' }}>
+    <Box style={{ width: 430, height: 720, background: '#124B36', padding: '52px 44px', justifyContent: 'space-between' }}>
+        <Box style={{ gap: 10 }}>
+            <Text style={{ fontSize: 15, color: '#A7CFC0', letterSpacing: 2 }}>AQUASCOPE · 课程项目答辩</Text>
+            <Text style={{ fontSize: 128, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.05 }}>B</Text>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#FFFFFF' }}>前端开发与分类网络对比</Text>
+        </Box>
+        <Box style={{ gap: 8 }}>
+            <Text style={{ fontSize: 17, color: '#D7E8E1' }}>静态显微图识别与计数工作台</Text>
+            <Text style={{ fontSize: 15, color: '#A7CFC0' }}>Vue 3 · TypeScript · Vite · Vitest</Text>
+            <Text style={{ fontSize: 15, color: '#A7CFC0' }}>2026-12-23</Text>
+        </Box>
+    </Box>
+    <Box style={{ flex: 1, padding: '70px 60px', justifyContent: 'center', gap: 24 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ padding: '6px 14px', borderRadius: 999, background: '#E9F3EE' }}>
+                <Text style={{ fontSize: 15, color: '#1F6E4E', fontWeight: 'bold' }}>组员 B 汇报</Text>
+            </Box>
+            <Text style={{ fontSize: 16, color: '#4A5A54' }}>独立目标 · 干扰物 · 人工复核</Text>
+        </Box>
+        <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#124B36', lineHeight: 1.22 }}>
+            把模型输出变成可逐框复核的页面
+        </Text>
+        <Text style={{ fontSize: 21, color: '#4A5A54', lineHeight: 1.65 }}>
+            我负责 AquaScope 的 Vue 3 前端：选图与请求状态、检测框与人工复核、构建配置和自动化测试；同时用 joint-03 独立测试结果对比三个分类网络。
+        </Text>
+        <Box style={{ height: 1, background: '#D6E0DB', marginTop: 8, marginBottom: 4 }} />
+        <Box style={{ flexDirection: 'row', gap: 36 }}>
+            <Box style={{ gap: 4 }}>
+                <Text style={{ fontSize: 14, color: '#4A5A54' }}>前端测试</Text>
+                <Text style={{ fontSize: 20, color: '#1A2420', fontWeight: 'bold' }}>33 项通过</Text>
+            </Box>
+            <Box style={{ gap: 4 }}>
+                <Text style={{ fontSize: 14, color: '#4A5A54' }}>端到端测试</Text>
+                <Text style={{ fontSize: 20, color: '#1A2420', fontWeight: 'bold' }}>14 项通过</Text>
+            </Box>
+            <Box style={{ gap: 4 }}>
+                <Text style={{ fontSize: 14, color: '#4A5A54' }}>独立测试真值框</Text>
+                <Text style={{ fontSize: 20, color: '#1A2420', fontWeight: 'bold' }}>1,307 个</Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

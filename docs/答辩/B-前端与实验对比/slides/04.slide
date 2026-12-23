@@ -1,0 +1,57 @@
+<Slide style={{ width: 1280, height: 720, padding: '28px 40px 20px 40px', background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1F6E4E' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 26 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1F6E4E' }}>AQUASCOPE · 组员 B</Text>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>构建与自动化测试</Text>
+    </Box>
+    <Box style={{ gap: 2, marginTop: 4 }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2420', lineHeight: 1.25 }}>构建与测试：干净目录可复现</Text>
+        <Text style={{ fontSize: 18, color: '#4A5A54' }}>固定响应覆盖关键边界；两种窗口宽度下边缘框与图片显示区严格贴合</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6E0DB', marginTop: 12 }} />
+    <Box style={{ flex: 1, paddingTop: 18, flexDirection: 'row', gap: 22, height: 498 }}>
+        <Box style={{ width: 700, height: 478, background: '#F7FAF8', border: '1px solid #D6E0DB', borderRadius: 10, padding: 14, flexDirection: 'row', gap: 14 }}>
+            <Box style={{ width: 470, gap: 8 }}>
+                <Image src="assets/workbench-wide.png" style={{ width: 470, height: 408, objectFit: 'contain', borderRadius: 6 }} />
+                <Text style={{ fontSize: 15, color: '#4A5A54' }}>宽屏 1440 px：左右留白，目标框贴左缘、干扰框贴右下角</Text>
+            </Box>
+            <Box style={{ flex: 1, gap: 8 }}>
+                <Image src="assets/workbench-narrow-viewport.png" style={{ width: 186, height: 408, objectFit: 'contain', borderRadius: 6 }} />
+                <Text style={{ fontSize: 15, color: '#4A5A54' }}>窄屏 390 px：上下留白</Text>
+            </Box>
+        </Box>
+        <Box style={{ flex: 1, height: 478, background: '#F0F7F3', border: '1px solid #D6E0DB', borderRadius: 10, padding: 22, gap: 14 }}>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#124B36' }}>测试证据与复现命令</Text>
+            <Box style={{ flexDirection: 'row', gap: 12 }}>
+                <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: '10px 14px', gap: 2 }}>
+                    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1F6E4E' }}>32</Text>
+                    <Text style={{ fontSize: 15, color: '#4A5A54' }}>组件与坐标测试</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: '10px 14px', gap: 2 }}>
+                    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1F6E4E' }}>14</Text>
+                    <Text style={{ fontSize: 15, color: '#4A5A54' }}>端到端固定响应用例</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#FFFFFF', borderRadius: 8, padding: '10px 14px', gap: 2 }}>
+                    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1F6E4E' }}>0.00</Text>
+                    <Text style={{ fontSize: 15, color: '#4A5A54' }}>px 边缘框偏差</Text>
+                </Box>
+            </Box>
+            <Box style={{ background: '#124B36', borderRadius: 8, padding: '10px 16px', gap: 2 }}>
+                <Text style={{ fontSize: 15, color: '#A7CFC0' }}>Node 22.23.4 · npm 10.9.9 · 仓库根目录执行</Text>
+                <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.55 }}>
+                    npm.cmd --prefix frontend ci<br />
+                    npm.cmd --prefix frontend run typecheck<br />
+                    npm.cmd --prefix frontend test<br />
+                    npm.cmd --prefix frontend run build
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 16, color: '#1A2420', lineHeight: 1.55 }}>
+                已覆盖：宽窄屏留白、零目标、复核计数、失败重试、旧响应晚于新响应、重复点击防重、换图清空旧标记。代理地址可用 AQUASCOPE_API_BASE 覆盖。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>AquaScope · 组员 B · 构建与自动化测试</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F6E4E' }}>04</Text>
+    </Box>
+</Slide>

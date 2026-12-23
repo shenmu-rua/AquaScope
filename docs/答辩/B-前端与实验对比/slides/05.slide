@@ -1,0 +1,84 @@
+<Slide style={{ width: 1280, height: 720, padding: '28px 40px 20px 40px', background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1F6E4E' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 26 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1F6E4E' }}>AQUASCOPE · 组员 B</Text>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>实验对比：分类网络</Text>
+    </Box>
+    <Box style={{ gap: 2, marginTop: 4 }}>
+        <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2420', lineHeight: 1.25 }}>三个分类网络的独立测试对比</Text>
+        <Text style={{ fontSize: 18, color: '#4A5A54' }}>joint-03 独立测试：EfficientNet-B0 的 Macro-F1 与准确率均为最高，但领先幅度有限</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D6E0DB', marginTop: 12 }} />
+    <Box style={{ flex: 1, paddingTop: 14, gap: 10 }}>
+        <Box style={{ height: 36, background: '#E9F3EE', borderRadius: 6, padding: '0px 16px', flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1F6E4E' }}>问题</Text>
+            <Text style={{ fontSize: 17, color: '#1A2420' }}>在相同的 1,307 个真值框裁剪上，三个分类网络谁更好、好多少？</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, height: 434 }}>
+            <Box style={{ width: 668, height: 434, background: '#FFFFFF', border: '1px solid #D6E0DB', borderRadius: 10, padding: 12 }}>
+                <Chart
+                    style={{ width: 642, height: 408 }}
+                    chartType='barChart'
+                    barDirection='bar'
+                    grouping='clustered'
+                    title='独立测试准确率指标（%，数值越大越好）'
+                    titleColor='#124B36'
+                    showLegend={true}
+                    showDataLabels={true}
+                    legendColor='#4A5A54'
+                    axisColor='#4A5A54'
+                    dataLabelColor='#1A2420'
+                    background='#FFFFFF'
+                    colors={['#1F6E4E', '#FFC107']}
+                    data={[
+                        ['分类模型', 'Macro-F1', '准确率'],
+                        ['ResNet-18', 86.87, 87.15],
+                        ['MobileNetV3 Large', 87.81, 87.76],
+                        ['EfficientNet-B0', 88.52, 88.91],
+                    ]}
+                />
+            </Box>
+            <Box style={{ flex: 1, height: 434, gap: 12 }}>
+                <Box style={{ background: '#FFFFFF', border: '1px solid #D6E0DB', borderRadius: 8, padding: '10px 14px', gap: 5 }}>
+                    <Box style={{ flexDirection: 'row' }}>
+                        <Text style={{ flex: 1, fontSize: 14, fontWeight: 'bold', color: '#4A5A54' }}>分类模型</Text>
+                        <Text style={{ width: 92, fontSize: 14, fontWeight: 'bold', color: '#4A5A54', textAlign: 'right' }}>Macro-F1</Text>
+                        <Text style={{ width: 82, fontSize: 14, fontWeight: 'bold', color: '#4A5A54', textAlign: 'right' }}>准确率</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row' }}>
+                        <Text style={{ flex: 1, fontSize: 15, color: '#1A2420' }}>ResNet-18</Text>
+                        <Text style={{ width: 92, fontSize: 15, color: '#1A2420', textAlign: 'right' }}>0.8687</Text>
+                        <Text style={{ width: 82, fontSize: 15, color: '#1A2420', textAlign: 'right' }}>87.15%</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row' }}>
+                        <Text style={{ flex: 1, fontSize: 15, color: '#1A2420' }}>MobileNetV3 Large</Text>
+                        <Text style={{ width: 92, fontSize: 15, color: '#1A2420', textAlign: 'right' }}>0.8781</Text>
+                        <Text style={{ width: 82, fontSize: 15, color: '#1A2420', textAlign: 'right' }}>87.76%</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row' }}>
+                        <Text style={{ flex: 1, fontSize: 15, fontWeight: 'bold', color: '#1F6E4E' }}>EfficientNet-B0</Text>
+                        <Text style={{ width: 92, fontSize: 15, fontWeight: 'bold', color: '#1F6E4E', textAlign: 'right' }}>0.8852</Text>
+                        <Text style={{ width: 82, fontSize: 15, fontWeight: 'bold', color: '#1F6E4E', textAlign: 'right' }}>88.91%</Text>
+                    </Box>
+                </Box>
+                <Box style={{ background: '#F7FAF8', border: '1px solid #D6E0DB', borderRadius: 8, padding: 14, gap: 5 }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#124B36' }}>读数与判断</Text>
+                    <Text style={{ fontSize: 15, color: '#1A2420', lineHeight: 1.5 }}>
+                        EfficientNet-B0 比 MobileNetV3 Large：Macro-F1 +0.0071、准确率 +1.15 个百分点；MobileNetV3 Large 比 ResNet-18：+0.0094 / +0.61 个百分点。差距有限，部署成本也需权衡。
+                    </Text>
+                </Box>
+                <Box style={{ background: '#E9F3EE', borderRadius: 8, padding: '10px 14px', gap: 3 }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1F6E4E' }}>真值框裁剪条件</Text>
+                    <Text style={{ fontSize: 14, color: '#1A2420', lineHeight: 1.45 }}>
+                        160×160 真值标注框裁剪 1,307 个；Macro-F1 按有样本的 60 类平均（缺 EMDS-7/G027）。仅代表裁剪分类，整图端到端准确率尚未评估。
+                    </Text>
+                </Box>
+            </Box>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>来源：training/README.md · joint-03 独立测试（测试集不参与调参；图表内数字为百分数，对应原始 Macro-F1 0.8687 / 0.8781 / 0.8852）</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
+        <Text style={{ fontSize: 14, color: '#4A5A54' }}>AquaScope · 组员 B · 分类网络独立测试对比</Text>
+        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#1F6E4E' }}>05</Text>
+    </Box>
+</Slide>
